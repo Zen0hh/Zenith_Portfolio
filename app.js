@@ -8,7 +8,14 @@
   'use strict';
 
   const STORAGE_KEY = 'zenith_portfolio_shelf_v3';
-  const PALETTE = ['#bcdcff', '#dfff62', '#ff735f', '#cdbdff', '#bde8d5'];
+  const COLOR_OPTIONS = [
+    { value: '#bcdcff', label: 'Soft blue' },
+    { value: '#dfff62', label: 'Acid lime' },
+    { value: '#ff735f', label: 'Signal coral' },
+    { value: '#cdbdff', label: 'Lavender' },
+    { value: '#bde8d5', label: 'Mint' }
+  ];
+  const PALETTE = COLOR_OPTIONS.map(c => c.value);
   const SOURCE_NAMES = {
     youtube: 'YouTube',
     drive: 'Google Drive',
@@ -671,6 +678,10 @@
       const isFirst = index === 0;
       const isLast = index === items.length - 1;
 
+      const colorOptionsHtml = COLOR_OPTIONS.map(opt =>
+        `<option value="${opt.value}" ${color.toLowerCase() === opt.value ? 'selected' : ''}>${opt.label}</option>`
+      ).join('');
+
       return `
         <div class="curator-row" data-id="${escapeHtml(item.id)}" data-index="${index}" style="--card-color:${escapeHtml(color)}">
           <div class="curator-item" draggable="true">
@@ -682,9 +693,17 @@
               <h4>${escapeHtml(item.title)}</h4>
               <p>${escapeHtml(item.role || item.category || 'Cut')} • ${escapeHtml(item.duration || 'play')} • ${escapeHtml(item.year || '2025')}</p>
             </div>
-            <button class="curator-featured-toggle ${isFeatured ? 'active' : ''}" type="button" data-action="toggle-featured" title="Toggle Front Row showcase">
-              <span>${isFeatured ? '★ Front row' : '☆ Showcase'}</span>
-            </button>
+            <div class="curator-row-tags">
+              <label class="curator-color-picker" title="Card color tag">
+                <span class="curator-color-dot" style="background:${escapeHtml(color)};"></span>
+                <select class="curator-color-select" data-action="change-color" aria-label="Card color tag">
+                  ${colorOptionsHtml}
+                </select>
+              </label>
+              <button class="curator-featured-toggle ${isFeatured ? 'active' : ''}" type="button" data-action="toggle-featured" title="Toggle Front Row showcase">
+                <span>${isFeatured ? '★ Front row' : '☆ Showcase'}</span>
+              </button>
+            </div>
             <div class="curator-buttons">
               <button class="curator-btn edit" type="button" data-action="toggle-edit" title="Edit title, description & details">✎</button>
               <button class="curator-btn top" type="button" data-action="move-top" title="Move to absolute top (1st place)" ${isFirst ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''}>⤒</button>
@@ -722,6 +741,12 @@
               <div class="field">
                 <label>Duration</label>
                 <input type="text" class="edit-field" data-key="duration" value="${escapeHtml(item.duration || 'play')}">
+              </div>
+              <div class="field full">
+                <label>Card Color Tag</label>
+                <select class="edit-field" data-key="color">
+                  ${colorOptionsHtml}
+                </select>
               </div>
               <div class="field full">
                 <label>Video URL (Google Drive, YouTube, Vimeo, etc.)</label>
@@ -851,6 +876,21 @@
           items.splice(index, 1);
           onShelfReordered(`Removed "${itemTitle}"`);
         }
+      });
+    });
+
+    // Quick card color tag dropdown
+    list.querySelectorAll('[data-action="change-color"]').forEach(select => {
+      select.addEventListener('click', e => e.stopPropagation());
+      select.addEventListener('change', e => {
+        e.stopPropagation();
+        const row = select.closest('.curator-row');
+        const id = row?.dataset.id;
+        const item = items.find(it => it.id === id);
+        if (!item) return;
+        item.color = select.value;
+        const label = COLOR_OPTIONS.find(c => c.value === select.value)?.label || select.value;
+        onShelfReordered(`Changed "${item.title}" color to ${label}`);
       });
     });
 
