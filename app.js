@@ -80,6 +80,8 @@
             const exists = currentList.find(it => it.id === defaultItem.id || (it.url && it.url === defaultItem.url));
             if (!exists) {
               currentList.push(defaultItem);
+            } else if (!exists.thumbnail && defaultItem.thumbnail) {
+              exists.thumbnail = defaultItem.thumbnail;
             }
           }
         });
@@ -433,16 +435,35 @@
       });
     });
 
-    $$('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeModals));
+    $$('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const parentModal = btn.closest('.modal-backdrop');
+        if (parentModal && parentModal.hasAttribute('data-add-modal') && $('[data-curator-modal]')?.classList.contains('open')) {
+          parentModal.classList.remove('open');
+          return;
+        }
+        closeModals();
+      });
+    });
 
     $$('.modal-backdrop').forEach(backdrop => {
       backdrop.addEventListener('click', e => {
-        if (e.target === backdrop) closeModals();
+        if (e.target !== backdrop) return;
+        if (backdrop.hasAttribute('data-add-modal') && $('[data-curator-modal]')?.classList.contains('open')) {
+          backdrop.classList.remove('open');
+          return;
+        }
+        closeModals();
       });
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModals();
+      if (e.key !== 'Escape') return;
+      if (addModal?.classList.contains('open') && $('[data-curator-modal]')?.classList.contains('open')) {
+        addModal.classList.remove('open');
+        return;
+      }
+      closeModals();
     });
 
     // Handle "+ Add a piece" form submission
@@ -478,10 +499,14 @@
         items.unshift(newItem);
         saveItems();
         renderAll();
+        renderCuratorList();
         addForm.reset();
-        closeModals();
+        addModal?.classList.remove('open');
+        if (!$('[data-curator-modal]')?.classList.contains('open')) {
+          closeModals();
+          $('#work')?.scrollIntoView({ behavior: 'smooth' });
+        }
         showToast(`"${title}" is now on your shelf!`);
-        $('#work')?.scrollIntoView({ behavior: 'smooth' });
       });
     }
   }

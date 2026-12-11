@@ -1392,6 +1392,10 @@ footer {
 
 .modal-backdrop.open { display: grid; }
 
+[data-add-modal] {
+  z-index: 10020;
+}
+
 .modal {
   width: min(940px, 100%);
   max-height: min(880px, calc(100vh - 40px));

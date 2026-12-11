@@ -35,6 +35,38 @@ const PORTFOLIO_CONFIG = {
 // Zenith's Portfolio Data — Video Shelf Cuts (Exported 10/8/2026)
 const PORTFOLIO_ITEMS = [
   {
+    "id": "yt-4eYSBZOCOuE-whatswith-npl",
+    "title": "How NPL Makes Money | What's With Podcast",
+    "url": "https://youtu.be/4eYSBZOCOuE?si=04MkcTw24AAysRA_",
+    "source": "youtube",
+    "category": "motion",
+    "year": "2026",
+    "role": "Trailer Animation & Full Edit",
+    "orientation": "landscape",
+    "description": "Podcast trailer animation and full podcast edit for What's With Channel",
+    "thumbnail": "",
+    "color": "#dfff62",
+    "glyph": "WW",
+    "featured": true,
+    "duration": "play"
+  },
+  {
+    "id": "yt-B6lZRc6IUWw-whatswith-brutal",
+    "title": "1 CEO vs 20 Gen Z Workers (ft. Manoj Gyawali) | BRUTAL",
+    "url": "https://youtu.be/B6lZRc6IUWw?si=tGGYeNEIk2_O4TmY",
+    "source": "youtube",
+    "category": "cinematic",
+    "year": "2026",
+    "role": "Trailer & Full Episode Edit",
+    "orientation": "landscape",
+    "description": "Edited trailer and whole episode for What's With Brutal 1vs 20 show",
+    "thumbnail": "",
+    "color": "#ff735f",
+    "glyph": "BR",
+    "featured": true,
+    "duration": "play"
+  },
+  {
     "id": "1791432956324-vlog-edit-for-a-us-based-startup-ceo",
     "title": "Vlog Edit for a US based startup CEO",
     "url": "https://drive.google.com/file/d/1cxE1qsBYh2kBJ4u-eLvJdab2qeLTc3Ds/view?usp=drive_link",
@@ -48,22 +80,6 @@ const PORTFOLIO_ITEMS = [
     "color": "#bcdcff",
     "glyph": "VL",
     "featured": false,
-    "duration": "play"
-  },
-  {
-    "id": "1791432348737-podcast-trailer-edit-techs",
-    "title": "Podcast Trailer Edit Techs",
-    "url": "https://drive.google.com/file/d/17NcRK8NdxmftX6LQzyEBRNkjS8xvNqnr/view?usp=sharing",
-    "source": "drive",
-    "category": "reels",
-    "year": "2025",
-    "role": "Video Edit",
-    "orientation": "landscape",
-    "description": "Edited Full Podcast and Trailer for the channel, few first second of 3d animation was assisted by my colleague ",
-    "thumbnail": "",
-    "color": "#bcdcff",
-    "glyph": "PO",
-    "featured": true,
     "duration": "play"
   },
   {
@@ -143,7 +159,7 @@ const PORTFOLIO_ITEMS = [
     "featured": false,
     "description": "Sleek product UI demo animation showcasing user workflow and micro-interactions.",
     "url": "https://drive.google.com/file/d/1LiD3QUp4JpCxYBGwf-a9VTeX4kCRky5k/view?usp=drive_link",
-    "thumbnail": "",
+    "thumbnail": "assets/images/ui-demo-thumb.jpg",
     "source": "drive"
   },
   {
