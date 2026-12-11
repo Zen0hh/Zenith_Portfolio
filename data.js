@@ -32,7 +32,7 @@ const PORTFOLIO_CONFIG = {
 // Colors palette matching portfolio-lab:
 // #bcdcff (soft blue) | #dfff62 (acid lime) | #ff735f (signal coral) | #cdbdff (lavender) | #bde8d5 (mint)
 
-// Zenith's Portfolio Data — Video Shelf Cuts (Exported 10/8/2026)
+// Zenith's Portfolio Data — Video Shelf Cuts (Exported 12/11/2026)
 const PORTFOLIO_ITEMS = [
   {
     "id": "yt-4eYSBZOCOuE-whatswith-npl",
@@ -61,7 +61,7 @@ const PORTFOLIO_ITEMS = [
     "orientation": "landscape",
     "description": "Edited trailer and whole episode for What's With Brutal 1vs 20 show",
     "thumbnail": "",
-    "color": "#ff735f",
+    "color": "#dfff62",
     "glyph": "BR",
     "featured": true,
     "duration": "play"
@@ -77,7 +77,7 @@ const PORTFOLIO_ITEMS = [
     "orientation": "landscape",
     "description": "Fast cuts and effects edit for a CEO going through his YC journey as a founder",
     "thumbnail": "",
-    "color": "#bcdcff",
+    "color": "#ff735f",
     "glyph": "VL",
     "featured": false,
     "duration": "play"
@@ -93,7 +93,7 @@ const PORTFOLIO_ITEMS = [
     "orientation": "landscape",
     "description": "Edited a Podcast and the Trailer For YT channel",
     "thumbnail": "",
-    "color": "#bcdcff",
+    "color": "#dfff62",
     "glyph": "PO",
     "featured": false,
     "duration": "play"
@@ -111,7 +111,7 @@ const PORTFOLIO_ITEMS = [
     "thumbnail": "",
     "color": "#ff735f",
     "glyph": "PO",
-    "featured": true,
+    "featured": false,
     "duration": "play"
   },
   {
@@ -121,7 +121,7 @@ const PORTFOLIO_ITEMS = [
     "role": "Edit & Graphic",
     "year": "2026",
     "orientation": "landscape",
-    "color": "#bde8d5",
+    "color": "#ff735f",
     "glyph": "03",
     "duration": "01:40",
     "featured": true,
@@ -137,10 +137,10 @@ const PORTFOLIO_ITEMS = [
     "role": "Edit & Motion Graphic",
     "year": "2025",
     "orientation": "landscape",
-    "color": "#ff735f",
+    "color": "#cdbdff",
     "glyph": "06",
     "duration": "02:04",
-    "featured": true,
+    "featured": false,
     "description": "Trendy Saas style animation",
     "url": "https://drive.google.com/file/d/1zEA44EkSzTjFnFX_sQ9YLzC8GN4QGH_g/view?usp=drive_link",
     "thumbnail": "",
@@ -156,7 +156,7 @@ const PORTFOLIO_ITEMS = [
     "color": "#cdbdff",
     "glyph": "UI",
     "duration": "00:30",
-    "featured": false,
+    "featured": true,
     "description": "Sleek product UI demo animation showcasing user workflow and micro-interactions.",
     "url": "https://drive.google.com/file/d/1LiD3QUp4JpCxYBGwf-a9VTeX4kCRky5k/view?usp=drive_link",
     "thumbnail": "assets/images/ui-demo-thumb.jpg",
@@ -169,7 +169,7 @@ const PORTFOLIO_ITEMS = [
     "role": "Short-form Reel",
     "year": "2025",
     "orientation": "portrait",
-    "color": "#dfff62",
+    "color": "#bde8d5",
     "glyph": "05",
     "duration": "00:32",
     "featured": false,
@@ -233,7 +233,7 @@ const PORTFOLIO_ITEMS = [
     "role": "Edit",
     "year": "2025",
     "orientation": "landscape",
-    "color": "#dfff62",
+    "color": "#ff735f",
     "glyph": "09",
     "duration": "02:30",
     "featured": false,
@@ -249,7 +249,7 @@ const PORTFOLIO_ITEMS = [
     "role": "Short-form Edit",
     "year": "2024",
     "orientation": "portrait",
-    "color": "#cdbdff",
+    "color": "#ff735f",
     "glyph": "12",
     "duration": "00:30",
     "featured": false,
